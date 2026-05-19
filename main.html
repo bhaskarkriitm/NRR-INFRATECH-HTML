@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NRR Infratech — Premium Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-dark: #9B7A45;
+    --obsidian: #0A0A08;
+    --charcoal: #1A1A16;
+    --slate: #2E2E28;
+    --mist: #F5F3EE;
+    --cream: #FAF8F4;
+    --text-muted: #888880;
+    --text-body: #3A3A34;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--cream);
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: rgba(10,10,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: #fff; font-weight: 600; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--obsidian);
+    padding: 0.6rem 1.6rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--obsidian);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 10rem 4rem 6rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.5);
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--obsidian);
+    padding: 1rem 2.2rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    padding: 1rem 2.2rem;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-num {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.4rem;
+  }
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-grid {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+  }
+  .hero-img {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75) saturate(0.9);
+    transition: transform 0.8s ease;
+  }
+  .hero-img:hover img { transform: scale(1.04); }
+  .hero-img-label {
+    position: absolute; bottom: 1.2rem; left: 1.4rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    background: rgba(10,10,8,0.5);
+    padding: 0.3rem 0.7rem;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 7rem 4rem; }
+  .sec-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .sec-tag::before { content:''; display:block; width:30px; height:1px; background:var(--gold); }
+  .sec-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--obsidian);
+    line-height: 1.2;
+  }
+  .sec-title em { font-style: italic; color: var(--gold-dark); }
+
+  /* ── ABOUT ── */
+  .about { background: var(--mist); }
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-wrap img {
+    width: 100%; height: 520px;
+    object-fit: cover;
+    display: block;
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -2rem; right: -2rem;
+    background: var(--gold);
+    color: var(--obsidian);
+    width: 140px; height: 140px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .about-badge-num {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .about-badge-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+  .about-content { padding-left: 1rem; }
+  .about-p {
+    font-size: 1rem; line-height: 1.9;
+    color: var(--text-body); margin: 1.5rem 0;
+  }
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.2rem; margin-top: 2rem;
+  }
+  .feature-item {
+    display: flex; gap: 0.8rem; align-items: flex-start;
+    padding: 1rem;
+    border: 1px solid rgba(201,169,110,0.2);
+    background: #fff;
+  }
+  .feature-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .feature-text { font-size: 0.82rem; color: var(--text-body); line-height: 1.5; font-weight: 500; }
+
+  /* ── PROPERTIES ── */
+  .properties { background: var(--cream); }
+  .props-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem;
+    max-width: 1200px; margin-left: auto; margin-right: auto; margin-bottom: 3rem;
+  }
+  .props-filter {
+    display: flex; gap: 0.5rem;
+  }
+  .filter-btn {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid rgba(0,0,0,0.12);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-sans);
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--obsidian); color: #fff; border-color: var(--obsidian);
+  }
+  .props-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .prop-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.06);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .prop-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+  .prop-img {
+    position: relative; overflow: hidden;
+    height: 220px;
+  }
+  .prop-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .prop-card:hover .prop-img img { transform: scale(1.06); }
+  .prop-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--gold);
+    color: var(--obsidian);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+  }
+  .prop-badge.new { background: var(--obsidian); color: var(--gold); }
+  .prop-body { padding: 1.4rem; }
+  .prop-price {
+    font-family: var(--font-serif);
+    font-size: 1.5rem; font-weight: 300;
+    color: var(--gold-dark); margin-bottom: 0.3rem;
+  }
+  .prop-name {
+    font-size: 1rem; font-weight: 500;
+    color: var(--obsidian); margin-bottom: 0.3rem;
+  }
+  .prop-loc {
+    font-size: 0.8rem; color: var(--text-muted);
+    display: flex; gap: 0.4rem; align-items: center;
+    margin-bottom: 1rem;
+  }
+  .prop-loc::before { content: '📍'; font-size: 0.7rem; }
+  .prop-meta {
+    display: flex; gap: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+  .prop-meta-item {
+    font-size: 0.75rem; color: var(--text-muted);
+    display: flex; flex-direction: column; gap: 0.1rem;
+  }
+  .prop-meta-item strong { color: var(--text-body); font-size: 0.88rem; }
+
+  /* ── SERVICES ── */
+  .services { background: var(--charcoal); }
+  .services .sec-title { color: #fff; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+    max-width: 1200px; margin-left: auto; margin-right: auto; margin-top: 3rem;
+  }
+  .service-card {
+    padding: 2rem 1.5rem;
+    border: 1px solid rgba(201,169,110,0.15);
+    transition: border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover {
+    border-color: var(--gold);
+    background: rgba(201,169,110,0.05);
+  }
+  .service-icon {
+    font-size: 2rem; margin-bottom: 1.2rem;
+    display: block;
+  }
+  .service-name {
+    font-family: var(--font-serif);
+    font-size: 1.2rem; font-weight: 400;
+    color: #fff; margin-bottom: 0.8rem;
+  }
+  .service-desc {
+    font-size: 0.82rem; line-height: 1.7;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--mist); }
+  .test-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 3rem;
+    max-width: 1200px; margin-left: auto; margin-right: auto; margin-top: 3rem;
+  }
+  .test-card {
+    background: #fff;
+    padding: 2rem;
+    border-left: 3px solid var(--gold);
+    position: relative;
+  }
+  .test-quote {
+    font-family: var(--font-serif);
+    font-size: 3rem; line-height: 0.5;
+    color: var(--gold-light); margin-bottom: 1rem;
+  }
+  .test-text {
+    font-size: 0.9rem; line-height: 1.8;
+    color: var(--text-body); margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .test-author {
+    font-size: 0.8rem; font-weight: 500;
+    color: var(--obsidian);
+  }
+  .test-role { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem; }
+  .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.8rem; }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--obsidian);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; padding: 0;
+  }
+  .contact-left {
+    padding: 7rem 4rem;
+    background: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800') center/cover no-repeat;
+    position: relative;
+  }
+  .contact-left::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(10,10,8,0.78);
+  }
+  .contact-left > * { position: relative; z-index: 1; }
+  .contact-left .sec-title { color: #fff; margin-bottom: 1.5rem; }
+  .contact-info { margin-top: 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-info-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .ci-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border: 1px solid rgba(201,169,110,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--gold);
+  }
+  .ci-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+  .ci-val { font-size: 0.9rem; color: rgba(255,255,255,0.85); margin-top: 0.2rem; }
+  .contact-right { padding: 7rem 4rem; background: var(--charcoal); }
+  .contact-right .sec-title { color: #fff; margin-bottom: 2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1/-1; }
+  label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+  input, textarea, select {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 0.85rem 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+  select option { background: var(--charcoal); }
+  textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--obsidian);
+    padding: 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    margin-top: 1rem;
+    transition: background 0.2s;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050503;
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    border-top: 1px solid rgba(201,169,110,0.1);
+  }
+  .footer-brand .nav-logo { display: block; margin-bottom: 1rem; }
+  .footer-tagline { font-size: 0.82rem; color: rgba(255,255,255,0.3); line-height: 1.7; max-width: 260px; }
+  .footer-socials { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,169,110,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; color: var(--gold);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .social-btn:hover { background: var(--gold); color: var(--obsidian); }
+  .footer-col h4 {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul a {
+    font-size: 0.82rem; color: rgba(255,255,255,0.35);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom {
+    background: #050503;
+    padding: 1.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.2); }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    background: var(--gold);
+    overflow: hidden; white-space: nowrap;
+    padding: 1rem 0;
+  }
+  .marquee-track {
+    display: inline-flex; gap: 3rem;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee-item {
+    font-family: var(--font-serif);
+    font-size: 1.1rem; font-style: italic;
+    color: var(--obsidian);
+    display: flex; gap: 3rem; align-items: center;
+  }
+  .marquee-dot { display: inline-block; width: 6px; height: 6px; background: var(--obsidian); border-radius: 50%; }
+  @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 8rem 1.5rem 4rem; }
+    .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .about-badge { display: none; }
+    .props-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .test-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    .contact-left { padding: 4rem 1.5rem; }
+    .contact-right { padding: 4rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><span>NRR</span> Infratech</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Schedule Visit</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home" style="padding:0;">
+  <div class="hero-left">
+    <div class="hero-tag">Trusted Since 2008</div>
+    <h1 class="hero-h1">
+      Building <em>Legacies</em><br>Across India's<br>Premier Locations
+    </h1>
+    <p class="hero-sub">
+      NRR Infratech delivers bespoke residential and commercial developments crafted with uncompromising quality, strategic locations, and timeless architectural vision.
+    </p>
+    <div class="hero-btns">
+      <a href="#properties" class="btn-primary">Explore Properties</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div>
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Happy Families</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900" alt="Luxury Residential">
+        <div class="hero-img-label">Residential</div>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900" alt="Commercial">
+        <div class="hero-img-label">Commercial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item">Premium Residences <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Commercial Spaces <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Township Projects <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Smart Infrastructure <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Luxury Villas <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Investment Consulting <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Premium Residences <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Commercial Spaces <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Township Projects <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Smart Infrastructure <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Luxury Villas <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Investment Consulting <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap fade-up">
+      <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800" alt="NRR Infratech Office">
+      <div class="about-badge">
+        <div class="about-badge-num">15+</div>
+        <div class="about-badge-text">Years of Trust</div>
+      </div>
+    </div>
+    <div class="about-content fade-up">
+      <div class="sec-tag">About NRR Infratech</div>
+      <h2 class="sec-title">Redefining Real Estate<br>with <em>Purpose & Precision</em></h2>
+      <p class="about-p">
+        Founded in 2008, NRR Infratech has grown from a boutique developer into one of North India's most respected real estate conglomerates. We specialize in creating spaces that don't just house people — they elevate lives.
+      </p>
+      <p class="about-p">
+        With a portfolio spanning luxury residences, integrated townships, and Grade-A commercial complexes, our commitment to quality construction, transparent dealings, and timely delivery sets us apart.
+      </p>
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-icon">🏗️</div>
+          <div class="feature-text">ISO 9001 Certified Construction</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📋</div>
+          <div class="feature-text">RERA Registered Projects</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🌿</div>
+          <div class="feature-text">Green Building Standards</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔑</div>
+          <div class="feature-text">On-time Possession Guarantee</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+<section class="properties" id="properties">
+  <div class="props-header">
+    <div>
+      <div class="sec-tag">Our Portfolio</div>
+      <h2 class="sec-title">Featured <em>Properties</em></h2>
+    </div>
+    <div class="props-filter">
+      <button class="filter-btn active" onclick="filterProps('all',this)">All</button>
+      <button class="filter-btn" onclick="filterProps('residential',this)">Residential</button>
+      <button class="filter-btn" onclick="filterProps('commercial',this)">Commercial</button>
+      <button class="filter-btn" onclick="filterProps('villa',this)">Villa</button>
+    </div>
+  </div>
+  <div class="props-grid" id="propsGrid">
+
+    <div class="prop-card" data-type="residential">
+      <div class="prop-img">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600" alt="NRR Skyline Heights">
+        <div class="prop-badge new">New Launch</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">₹ 85 Lakh – 1.4 Cr</div>
+        <div class="prop-name">NRR Skyline Heights</div>
+        <div class="prop-loc">Sector 62, Noida</div>
+        <div class="prop-meta">
+          <div class="prop-meta-item"><strong>3–4</strong> BHK</div>
+          <div class="prop-meta-item"><strong>1,450–2,100</strong> sq.ft</div>
+          <div class="prop-meta-item"><strong>G+24</strong> Floors</div>
+          <div class="prop-meta-item"><strong>2026</strong> Possession</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" data-type="villa">
+      <div class="prop-img">
+        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600" alt="NRR Greens Villa">
+        <div class="prop-badge">Ready to Move</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">₹ 2.2 Cr – 3.8 Cr</div>
+        <div class="prop-name">NRR Greens Villa</div>
+        <div class="prop-loc">Greater Noida West</div>
+        <div class="prop-meta">
+          <div class="prop-meta-item"><strong>4–5</strong> BHK</div>
+          <div class="prop-meta-item"><strong>3,200–5,000</strong> sq.ft</div>
+          <div class="prop-meta-item"><strong>G+2</strong> Floors</div>
+          <div class="prop-meta-item"><strong>Ready</strong> Possession</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" data-type="commercial">
+      <div class="prop-img">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600" alt="NRR Business Hub">
+        <div class="prop-badge">Under Construction</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">₹ 45 Lakh – 90 Lakh</div>
+        <div class="prop-name">NRR Business Hub</div>
+        <div class="prop-loc">Sector 18, Ghaziabad</div>
+        <div class="prop-meta">
+          <div class="prop-meta-item"><strong>Office</strong> Space</div>
+          <div class="prop-meta-item"><strong>400–900</strong> sq.ft</div>
+          <div class="prop-meta-item"><strong>G+12</strong> Floors</div>
+          <div class="prop-meta-item"><strong>2025</strong> Possession</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" data-type="residential">
+      <div class="prop-img">
+        <img src="https://images.unsplash.com/photo-1571055107559-3e67626fa8be?w=600" alt="NRR Royal Residency">
+        <div class="prop-badge">Limited Units</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">₹ 55 Lakh – 75 Lakh</div>
+        <div class="prop-name">NRR Royal Residency</div>
+        <div class="prop-loc">Raj Nagar Extension, Ghaziabad</div>
+        <div class="prop-meta">
+          <div class="prop-meta-item"><strong>2–3</strong> BHK</div>
+          <div class="prop-meta-item"><strong>950–1,350</strong> sq.ft</div>
+          <div class="prop-meta-item"><strong>G+18</strong> Floors</div>
+          <div class="prop-meta-item"><strong>2025</strong> Possession</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" data-type="villa">
+      <div class="prop-img">
+        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600" alt="NRR Elite Villas">
+        <div class="prop-badge new">New Launch</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">₹ 1.8 Cr – 2.5 Cr</div>
+        <div class="prop-name">NRR Elite Villas</div>
+        <div class="prop-loc">Indirapuram, Ghaziabad</div>
+        <div class="prop-meta">
+          <div class="prop-meta-item"><strong>3–4</strong> BHK</div>
+          <div class="prop-meta-item"><strong>2,400–3,600</strong> sq.ft</div>
+          <div class="prop-meta-item"><strong>G+2</strong> Floors</div>
+          <div class="prop-meta-item"><strong>2027</strong> Possession</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" data-type="commercial">
+      <div class="prop-img">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600" alt="NRR Tech Square">
+        <div class="prop-badge">Ready to Move</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">₹ 70 Lakh – 1.5 Cr</div>
+        <div class="prop-name">NRR Tech Square</div>
+        <div class="prop-loc">Vaishali, Ghaziabad</div>
+        <div class="prop-meta">
+          <div class="prop-meta-item"><strong>Office/Retail</strong></div>
+          <div class="prop-meta-item"><strong>600–1,400</strong> sq.ft</div>
+          <div class="prop-meta-item"><strong>G+10</strong> Floors</div>
+          <div class="prop-meta-item"><strong>Ready</strong> Possession</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="sec-tag" style="color:var(--gold);">What We Offer</div>
+    <h2 class="sec-title" style="color:#fff;">End-to-End Real Estate <em style="color:var(--gold)">Solutions</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <span class="service-icon">🏙️</span>
+      <div class="service-name">Residential Development</div>
+      <div class="service-desc">From compact 2BHKs to sprawling penthouses — we design homes that reflect your aspirations with thoughtful architecture and premium amenities.</div>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🏢</span>
+      <div class="service-name">Commercial Spaces</div>
+      <div class="service-desc">Grade-A offices, retail complexes, and business parks strategically located for maximum connectivity and ROI potential.</div>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🌆</span>
+      <div class="service-name">Township Projects</div>
+      <div class="service-desc">Integrated townships with schools, hospitals, parks, and retail — self-sufficient communities built for the future.</div>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">📊</span>
+      <div class="service-name">Investment Advisory</div>
+      <div class="service-desc">Expert guidance on real estate investment strategies, market insights, and portfolio planning to maximize your returns.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div style="max-width:1200px;margin:0 auto 0;">
+    <div class="sec-tag">Client Stories</div>
+    <h2 class="sec-title">What Our <em>Clients Say</em></h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card fade-up">
+      <div class="test-quote">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="test-text">NRR Infratech made our dream home a reality. The quality of construction, the timely handover, and the post-sale support — truly exceptional at every step.</p>
+      <div class="test-author">Rajesh Sharma</div>
+      <div class="test-role">Homeowner, NRR Skyline Heights</div>
+    </div>
+    <div class="test-card fade-up">
+      <div class="test-quote">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="test-text">As an investor, transparency and returns matter most. NRR Infratech delivered both. My commercial unit at NRR Business Hub is already generating excellent rental income.</p>
+      <div class="test-author">Sunita Agarwal</div>
+      <div class="test-role">Investor, NRR Business Hub</div>
+    </div>
+    <div class="test-card fade-up">
+      <div class="test-quote">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="test-text">The villa at NRR Greens exceeded every expectation. Impeccable finishes, green spaces, and a community that truly feels like home. Highly recommend!</p>
+      <div class="test-author">Vikram & Priya Mehta</div>
+      <div class="test-role">Villa Owners, NRR Greens</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" style="padding:0;">
+  <div class="contact-left">
+    <div class="sec-tag" style="color:var(--gold);">Get In Touch</div>
+    <h2 class="sec-title">Begin Your<br><em style="color:var(--gold)">Journey Home</em></h2>
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <div class="ci-icon">📍</div>
+        <div>
+          <div class="ci-label">Head Office</div>
+          <div class="ci-val">NRR Tower, Sector 62, Noida – 201301, Uttar Pradesh</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">📞</div>
+        <div>
+          <div class="ci-label">Call Us</div>
+          <div class="ci-val">+91 98765 43210 &nbsp;|&nbsp; +91 11 4567 8900</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">✉️</div>
+        <div>
+          <div class="ci-label">Email</div>
+          <div class="ci-val">info@nrrinfratech.com</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">🕐</div>
+        <div>
+          <div class="ci-label">Working Hours</div>
+          <div class="ci-val">Mon – Sat: 9:00 AM – 7:00 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div class="sec-tag" style="color:var(--gold);">Enquiry Form</div>
+    <h2 class="sec-title" style="color:#fff;margin-bottom:2rem;">Send Us<br><em style="color:var(--gold)">A Message</em></h2>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 00000 00000">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Property Interest</label>
+        <select>
+          <option>Select Property Type</option>
+          <option>Residential Apartment</option>
+          <option>Villa / Independent House</option>
+          <option>Commercial Office</option>
+          <option>Commercial Retail</option>
+          <option>Investment Advisory</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group full" style="margin-bottom:1rem;">
+      <label>Budget Range</label>
+      <select>
+        <option>Select Budget</option>
+        <option>Under ₹50 Lakh</option>
+        <option>₹50 Lakh – ₹1 Cr</option>
+        <option>₹1 Cr – ₹2 Cr</option>
+        <option>₹2 Cr – ₹5 Cr</option>
+        <option>Above ₹5 Cr</option>
+      </select>
+    </div>
+    <div class="form-group full" style="margin-bottom:1rem;">
+      <label>Message</label>
+      <textarea placeholder="Tell us about your requirements…"></textarea>
+    </div>
+    <button class="form-submit" onclick="submitForm(this)">Send Enquiry →</button>
+    <div id="form-success" style="display:none;color:var(--gold);font-size:0.82rem;margin-top:1rem;letter-spacing:0.05em;">
+      ✓ Thank you! Our team will reach out within 24 hours.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo"><span>NRR</span> Infratech</a>
+    <p class="footer-tagline">
+      Building premium homes, commercial spaces, and integrated townships across North India since 2008.
+    </p>
+    <div class="footer-socials">
+      <a href="#" class="social-btn">f</a>
+      <a href="#" class="social-btn">in</a>
+      <a href="#" class="social-btn">tw</a>
+      <a href="#" class="social-btn">yt</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Properties</h4>
+    <ul>
+      <li><a href="#">NRR Skyline Heights</a></li>
+      <li><a href="#">NRR Greens Villa</a></li>
+      <li><a href="#">NRR Business Hub</a></li>
+      <li><a href="#">NRR Royal Residency</a></li>
+      <li><a href="#">NRR Elite Villas</a></li>
+      <li><a href="#">NRR Tech Square</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Services</h4>
+    <ul>
+      <li><a href="#">Residential</a></li>
+      <li><a href="#">Commercial</a></li>
+      <li><a href="#">Township</a></li>
+      <li><a href="#">Investment Advisory</a></li>
+      <li><a href="#">Property Management</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Leadership Team</a></li>
+      <li><a href="#">RERA Registrations</a></li>
+      <li><a href="#">Media & Press</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2024 NRR Infratech Pvt. Ltd. All rights reserved. | RERA: UP/REP/HARERA/GGM/123456</p>
+  <p>Privacy Policy &nbsp;|&nbsp; Terms of Use &nbsp;|&nbsp; Disclaimer</p>
+</div>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 100);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Property filter
+function filterProps(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.prop-card').forEach(card => {
+    const match = type === 'all' || card.dataset.type === type;
+    card.style.display = match ? 'block' : 'none';
+  });
+}
+
+// Form submit
+function submitForm(btn) {
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }, 1200);
+}
+
+// Sticky nav shrink
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 60) {
+    nav.style.padding = '1rem 4rem';
+  } else {
+    nav.style.padding = '1.5rem 4rem';
+  }
+});
+</script>
+</body>
+</html>
